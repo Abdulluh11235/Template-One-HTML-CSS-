@@ -4,7 +4,6 @@
     --secondary-color: #2c4755;
     --section-padding: 60px;
     --top-padding: 30px;
-    box-sizing: border-box;
 }
 
 /* end vars */
@@ -394,19 +393,20 @@ footer {
 }
 
 .about-section .container {
-    padding-top: var(--top-padding);
+    padding-top: calc(var(--top-padding) + 50px);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
-    gap: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8rem
 }
 
 .about-section .container .image-wrapper {
     position: relative;
     text-align: center;
+
 }
 
 .about-section .container .image-wrapper img {
-    width: 250px;
+    max-width: 100%;
     height: 375px;
 }
 
@@ -450,6 +450,25 @@ footer {
     width: 60%;
     color: var(--primary-color);
     margin: 0px;
+}
+
+@media (max-width:991px) {
+    .about-section .container .img-col {
+        margin: 0px auto 60px;
+    }
+
+    .about-section .container {
+        gap: 2rem;
+    }
+
+    .about-section .container p {
+        padding: 10px;
+    }
+
+    .about-section .container .image-wrapper::after,
+    .about-section .container .image-wrapper::before {
+        display: none;
+    }
 }
 
 .contact-section {
